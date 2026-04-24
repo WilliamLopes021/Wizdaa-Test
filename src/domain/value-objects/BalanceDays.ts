@@ -1,5 +1,7 @@
 import type { BalanceDaysProps } from '../interfaces/value-objects/BalanceDays.props';
 import { ValueObject } from '../core/ValueObject';
+import { InvalidDaysException } from '../exceptions/InvalidDaysException';
+import { InsufficientBalanceException } from '../exceptions/InsufficientBalanceException';
 
 export class BalanceDays extends ValueObject<BalanceDaysProps> {
   private constructor(props: BalanceDaysProps) {
@@ -11,11 +13,13 @@ export class BalanceDays extends ValueObject<BalanceDaysProps> {
     reservedDays: number = 0,
   ): BalanceDays {
     if (totalDays < 0 || reservedDays < 0) {
-      throw new Error('Dias não podem ser negativos.');
+      throw new InvalidDaysException('Dias não podem ser negativos.');
     }
 
     if (totalDays < reservedDays) {
-      throw new Error('Total de dias não pode ser menor que dias reservados.');
+      throw new InvalidDaysException(
+        'Total de dias não pode ser menor que dias reservados.',
+      );
     }
 
     return new BalanceDays({
@@ -41,7 +45,7 @@ export class BalanceDays extends ValueObject<BalanceDaysProps> {
 
   public reserve(days: number): BalanceDays {
     if (!this.hasEnoughBalance(days)) {
-      throw new Error('Saldo insuficiente para realizar a reserva.');
+      throw new InsufficientBalanceException();
     }
     return BalanceDays.create(this.totalDays, this.reservedDays + days);
   }
