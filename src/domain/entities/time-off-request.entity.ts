@@ -3,6 +3,7 @@ import { UniqueEntityId } from '../value-objects/UniqueEntityId';
 import { TimeRequestDates } from '../value-objects/TimeRequestDates';
 import type { TimeOffRequestProps } from '../interfaces/entities/TimeOffRequest.props';
 import { RequestStatus } from '../interfaces/enums/RequestStatus';
+import { InvalidRequestStatusException } from '../exceptions/InvalidRequestStatusException';
 
 export class TimeOffRequest extends Entity<TimeOffRequestProps> {
   private constructor(props: TimeOffRequestProps, id?: UniqueEntityId) {
@@ -47,7 +48,9 @@ export class TimeOffRequest extends Entity<TimeOffRequestProps> {
 
   public approve(): void {
     if (this.props.status !== RequestStatus.PENDING) {
-      throw new Error('Apenas solicitações pendentes podem ser aprovadas.');
+      throw new InvalidRequestStatusException(
+        'Apenas solicitações pendentes podem ser aprovadas.',
+      );
     }
     this.props.status = RequestStatus.APPROVED;
     this.props.updatedAt = new Date();
@@ -55,7 +58,9 @@ export class TimeOffRequest extends Entity<TimeOffRequestProps> {
 
   public reject(): void {
     if (this.props.status !== RequestStatus.PENDING) {
-      throw new Error('Apenas solicitações pendentes podem ser rejeitadas.');
+      throw new InvalidRequestStatusException(
+        'Apenas solicitações pendentes podem ser rejeitadas.',
+      );
     }
     this.props.status = RequestStatus.REJECTED;
     this.props.updatedAt = new Date();
