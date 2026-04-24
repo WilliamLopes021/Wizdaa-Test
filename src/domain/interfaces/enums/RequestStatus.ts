@@ -1,0 +1,6 @@
+export enum RequestStatus {
+  PENDING = 'PENDING',
+  APPROVED = 'APPROVED',
+  REJECTED = 'REJECTED',
+  HCM_SYNC_FAILED = 'HCM_SYNC_FAILED',
+}
